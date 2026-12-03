@@ -1,11 +1,12 @@
-import {Box, Button, FormControl, RadioGroup, Typography} from '@mui/material';
-import React, {useMemo, useState} from 'react';
-import {BackButton} from '../components/BackButton';
-import {Tally} from '../components/Tally';
-import {useKanaContext} from '../data/context';
-import {AnswerType, KanaCharacter, QuizQuestion} from '../data/types';
-import {useSetKana} from '../hooks/useSetKana';
-import {QuizQuestionButton} from '../components/QuizQuestionButton';
+// src/components/Quiz.tsx
+import { Box, Button, Stack, Typography } from '@mui/material';
+import React, { useMemo, useState } from 'react';
+import { BackButton } from '../components/BackButton';
+import { Tally } from '../components/Tally';
+import { useKanaContext } from '../data/context';
+import { AnswerType, KanaCharacter, QuizQuestion } from '../data/types';
+import { useSetKana } from '../hooks/useSetKana';
+import { QuizQuestionButton } from '../components/QuizQuestionButton';
 
 export const getButtonLabel = ({
   answerType,
@@ -74,7 +75,7 @@ export const Quiz: React.FC = () => {
   const [chosenId, setChosenId] = useState<string | null>(null);
   const [answerType, setAnswerType] = useState<AnswerType>('unanswered');
   const buttonLabel = useMemo(
-    () => getButtonLabel({answerType, quizQuestion}),
+    () => getButtonLabel({ answerType, quizQuestion }),
     [answerType, quizQuestion?.answer.reading]
   );
   const chooseAnswer = chooseAnswerFactory({
@@ -90,41 +91,86 @@ export const Quiz: React.FC = () => {
   });
   useSetKana();
 
+  const feedbackColor =
+    answerType === 'correct'
+      ? 'success'
+      : answerType === 'wrong'
+        ? 'error'
+        : 'primary';
+
   return (
-    <Box display="flex" justifyContent="center" flexDirection="column">
-      <Typography variant="h3">{kanaLabel} Quiz</Typography>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}>
+        <Typography variant="h3" component="h1">
+          {kanaLabel} Quiz
+        </Typography>
+        <BackButton />
+      </Box>
+
       <Tally />
-      <Typography variant="h1" ml="auto" mr="auto">
-        {quizQuestion?.answer.kana}
-      </Typography>
-      <FormControl>
-        <RadioGroup
-          value={chosenId}
-          style={{display: 'flex', flexDirection: 'row'}}
-          key={quizQuestion?.answer.id}
+
+      {/* Flashcard Stage */}
+      <Box
+        sx={{
+          py: { xs: 4, sm: 6 },
+          px: 3,
+          borderRadius: 4,
+          textAlign: 'center',
+          background: 'linear-gradient(180deg, #FFFDF9 0%, #FAF5EC 100%)',
+          border: '1px solid rgba(24, 24, 27, 0.09)',
+          boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.8)',
+        }}
+      >
+        <Typography
+          variant="overline"
+          sx={{ color: 'text.secondary', fontWeight: 700, letterSpacing: '0.12em' }}
         >
-          {quizQuestion?.questions.map((question) => (
-            <QuizQuestionButton
-              key={question.id}
-              question={question}
-              answerType={answerType}
-              chooseAnswer={chooseAnswer}
-            />
-          ))}
-        </RadioGroup>
-      </FormControl>
-      <Box>
+          Identify this character
+        </Typography>
+        <Typography
+          variant="h1"
+          sx={{
+            fontSize: { xs: '4.5rem', sm: '6.5rem' },
+            lineHeight: 1.15,
+            mt: 1,
+            color: 'text.primary',
+          }}
+        >
+          {quizQuestion?.answer.kana}
+        </Typography>
+      </Box>
+
+      {/* Answer Grid */}
+      <Box
+        key={quizQuestion?.answer.id}
+        sx={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: 1.5,
+        }}
+      >
+        {quizQuestion?.questions.map((question) => (
+          <QuizQuestionButton
+            key={question.id}
+            question={question}
+            answerType={answerType}
+            chooseAnswer={chooseAnswer}
+          />
+        ))}
+      </Box>
+
+      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} justifyContent="space-between">
         <Button
           variant="contained"
+          color={feedbackColor}
+          size="large"
           disabled={answerType === 'unanswered' || isLastQuizIndex}
           onClick={resetQuestion}
+          sx={{ flex: 1, py: 1.5 }}
         >
           {buttonLabel}
         </Button>
-      </Box>
-      <Box>
-        <BackButton />
-      </Box>
+      </Stack>
     </Box>
   );
 };

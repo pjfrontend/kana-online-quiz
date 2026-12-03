@@ -1,16 +1,18 @@
 import React from 'react';
-import {HashRouter, Route, Routes} from 'react-router-dom';
-import {createRoot} from 'react-dom/client';
-import {Box} from '@mui/material';
-import {MainMenu} from './containers/MainMenu';
-import {Review} from './containers/Review';
-import {Quiz} from './containers/Quiz';
-import {KanaProvider} from './data/context';
+import { HashRouter, Route, Routes } from 'react-router-dom';
+import { createRoot } from 'react-dom/client';
+import { CssBaseline, ThemeProvider } from '@mui/material';
+import { MainMenu } from './containers/MainMenu';
+import { Review } from './containers/Review';
+import { Quiz } from './containers/Quiz';
+import { KanaProvider } from './data/context';
+import { AppShell } from './components/AppShell';
+import { kanaTheme } from './theme/kanaTheme';
 
 const container = document.getElementById('app');
 const root = createRoot(container!);
 root.render(
-  <Box margin="auto" width="30rem" display="flex" justifyContent="center">
+  <ThemeProvider theme={kanaTheme}><CssBaseline /><AppShell>
     <KanaProvider>
       <HashRouter basename="/">
         <Routes>
@@ -20,5 +22,5 @@ root.render(
         </Routes>
       </HashRouter>
     </KanaProvider>
-  </Box>
+  </AppShell></ThemeProvider>
 );

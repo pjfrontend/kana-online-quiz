@@ -1,7 +1,8 @@
-import {Button} from '@mui/material';
+// src/components/BackButton.tsx
+import { Button } from '@mui/material';
 import React from 'react';
-import {NavigateFunction, useNavigate} from 'react-router-dom';
-import {useKanaContext} from '../data/context';
+import { NavigateFunction, useNavigate } from 'react-router-dom';
+import { useKanaContext } from '../data/context';
 
 export const backActionFactory = ({
   resetQuiz,
@@ -18,10 +19,22 @@ export const backActionFactory = ({
 
 export const BackButton: React.FC = () => {
   const navigate = useNavigate();
-  const {resetQuiz} = useKanaContext();
+  const { resetQuiz } = useKanaContext();
   return (
-    <Button variant="outlined" onClick={backActionFactory({resetQuiz, navigate})}>
-      Back to main page
+    <Button
+      variant="outlined"
+      color="secondary"
+      size="small"
+      onClick={backActionFactory({ resetQuiz, navigate })}
+      sx={{
+        borderColor: 'rgba(24, 24, 27, 0.15)',
+        '&:hover': {
+          borderColor: 'secondary.main',
+          bgcolor: 'rgba(24, 24, 27, 0.04)',
+        },
+      }}
+    >
+      ← Back to main page
     </Button>
   );
 };
