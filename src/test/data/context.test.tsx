@@ -2,7 +2,7 @@ import {
   incrementCorrectQuestionFactory,
   incrementQuizQuestionFactory,
   resetQuizFactory,
-} from './context';
+} from '../../data/context';
 
 describe('incrementQuizQuestionFactory', () => {
   it('should return a function that increments the quiz index', () => {

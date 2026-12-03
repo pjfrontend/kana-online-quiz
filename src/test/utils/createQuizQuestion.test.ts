@@ -1,4 +1,4 @@
-import {populateQuiz} from './createQuizQuestion';
+import { populateQuiz } from '../../utils/createQuizQuestion';
 
 describe('populateQuiz', () => {
   it('should populate the other questions', () => {
@@ -11,7 +11,7 @@ describe('populateQuiz', () => {
       questions,
     });
     expect(questions).toStrictEqual([
-      {column: 1, id: 'h_1', kana: 'い', reading: 'i', row: 0, type: 'h'},
+      { column: 1, id: 'h_1', kana: 'い', reading: 'i', row: 0, type: 'h' },
     ]);
   });
 

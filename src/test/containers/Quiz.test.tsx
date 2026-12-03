@@ -1,8 +1,8 @@
 import React from 'react';
-import {render} from '@testing-library/react';
-import {Quiz, chooseAnswerFactory, getButtonLabel, resetQuestionFactory} from './Quiz';
-import {KanaProvider} from '../data/context';
-import {AnswerType, KanaCharacter, QuizQuestion} from '../data/types';
+import { render } from '@testing-library/react';
+import { Quiz, chooseAnswerFactory, getButtonLabel, resetQuestionFactory } from '../../containers/Quiz';
+import { KanaProvider } from '../../data/context';
+import { AnswerType, KanaCharacter, QuizQuestion } from '../../data/types';
 
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
@@ -21,17 +21,17 @@ describe('Quiz', () => {
 
 describe('getButtonLabel', () => {
   it('should return the correct type for unanswered', () => {
-    const label = getButtonLabel({answerType: 'unanswered', quizQuestion: undefined});
+    const label = getButtonLabel({ answerType: 'unanswered', quizQuestion: undefined });
     expect(label).toBe('Please choose an option');
   });
   it('should return the correct type for correct', () => {
-    const label = getButtonLabel({answerType: 'correct', quizQuestion: undefined});
+    const label = getButtonLabel({ answerType: 'correct', quizQuestion: undefined });
     expect(label).toBe('Correct! Next question');
   });
   it('should return the correct type for wrong', () => {
     const label = getButtonLabel({
       answerType: 'wrong',
-      quizQuestion: {answer: {reading: 'foo'} as KanaCharacter} as QuizQuestion,
+      quizQuestion: { answer: { reading: 'foo' } as KanaCharacter } as QuizQuestion,
     });
     expect(label).toBe('The correct answer is : foo... Next question');
   });
@@ -39,10 +39,10 @@ describe('getButtonLabel', () => {
 
 describe('chooseAnswerFactory', () => {
   const quizQuestion = {
-    answer: {id: 'k_0', row: 0, kana: 'ア', reading: 'a', type: 'k', column: 0},
+    answer: { id: 'k_0', row: 0, kana: 'ア', reading: 'a', type: 'k', column: 0 },
     questions: [
-      {id: 'k_0', row: 0, kana: 'ア', reading: 'a', type: 'k', column: 0},
-      {id: 'h_0', row: 0, kana: 'あ', reading: 'a', type: 'h', column: 0},
+      { id: 'k_0', row: 0, kana: 'ア', reading: 'a', type: 'k', column: 0 },
+      { id: 'h_0', row: 0, kana: 'あ', reading: 'a', type: 'h', column: 0 },
     ],
   } as QuizQuestion;
   let chosenId: string | null = null;

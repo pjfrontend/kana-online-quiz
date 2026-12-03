@@ -1,6 +1,6 @@
 import React from 'react';
-import {render} from '@testing-library/react';
-import {BackButton, backActionFactory} from './BackButton';
+import { render } from '@testing-library/react';
+import { BackButton, backActionFactory } from '../../components/BackButton';
 
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
@@ -17,7 +17,7 @@ describe('backActionFactory', () => {
   it('should return a function that navigates back to home', () => {
     const resetQuiz = jest.fn();
     const navigate = jest.fn();
-    const backFn = backActionFactory({resetQuiz, navigate});
+    const backFn = backActionFactory({ resetQuiz, navigate });
     expect(navigate).not.toHaveBeenCalled();
     expect(resetQuiz).not.toHaveBeenCalled();
     backFn();
