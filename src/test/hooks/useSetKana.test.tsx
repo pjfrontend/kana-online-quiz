@@ -1,16 +1,20 @@
 import React from 'react';
 import { renderHook } from '@testing-library/react';
-import { KanaProvider, useKanaContext } from '../../data/context';
+import { vi } from 'vitest';
+import { KanaProvider } from '../../data/context';
 import { useSetKana } from '../../hooks/useSetKana';
 
-jest.mock('react-router-dom', () => ({
-  ...jest.requireActual('react-router-dom'),
-  useParams: () => ({ kana: 'k' }),
-}));
+vi.mock('react-router-dom', async () => {
+  const actual = await vi.importActual<typeof import('react-router-dom')>('react-router-dom');
+  return {
+    ...actual,
+    useParams: () => ({ kana: 'k' }),
+  };
+});
 
 describe('useSetKana', () => {
   it('should set the kana type on the context', () => {
-    const wrapper = ({ children }: { children: any }) => (
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
       <KanaProvider>{children}</KanaProvider>
     );
     const { result } = renderHook(() => useSetKana(), { wrapper });

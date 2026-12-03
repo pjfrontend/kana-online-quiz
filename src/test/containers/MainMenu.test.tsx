@@ -1,11 +1,15 @@
 import React from 'react';
 import { render } from '@testing-library/react';
+import { vi } from 'vitest';
 import { MainMenu, navigateFactory } from '../../containers/MainMenu';
 
-jest.mock('react-router-dom', () => ({
-  ...jest.requireActual('react-router-dom'),
-  useNavigate: () => jest.fn(),
-}));
+vi.mock('react-router-dom', async () => {
+  const actual = await vi.importActual<typeof import('react-router-dom')>('react-router-dom');
+  return {
+    ...actual,
+    useNavigate: () => vi.fn(),
+  };
+});
 
 describe('MainMenu', () => {
   it('renders', () => {
@@ -15,7 +19,7 @@ describe('MainMenu', () => {
 
 describe('navigateFactory', () => {
   it('should return a function that goes to an address', () => {
-    const navigate = jest.fn();
+    const navigate = vi.fn();
     const toQuiz = navigateFactory({ where: 'quiz', navigate, kana: 'h' });
     toQuiz();
     expect(navigate).toBeCalledWith('/quiz/h');

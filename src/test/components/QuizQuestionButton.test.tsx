@@ -1,11 +1,8 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { vi } from 'vitest';
 import { QuizQuestionButton } from '../../components/QuizQuestionButton';
 import { KanaCharacter } from '../../data/types';
-
-// describe('QuizQuestionButton', () => {
-//   it('', () => {});
-// });
 
 describe('QuizQuestionButton', () => {
   it('renders', () => {
@@ -17,7 +14,7 @@ describe('QuizQuestionButton', () => {
       type: 'k',
       column: 4,
     };
-    const chooseAnswer = jest.fn();
+    const chooseAnswer = vi.fn();
     render(
       <QuizQuestionButton
         answerType="unanswered"
