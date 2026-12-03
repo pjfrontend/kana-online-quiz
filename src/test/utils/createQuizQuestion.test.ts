@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { populateQuiz } from '../../utils/createQuizQuestion';
+import { KanaCharacter } from '../../data/types';
 
 describe('populateQuiz', () => {
   afterEach(() => {
@@ -8,7 +9,7 @@ describe('populateQuiz', () => {
 
   it('should populate the other questions', () => {
     const shuffledKanaIds = ['h_0', 'h_1'];
-    const questions = [];
+    const questions: KanaCharacter[] = [];
     populateQuiz({
       answerId: 'h_0',
       shuffledKanaIds,
@@ -26,7 +27,7 @@ describe('populateQuiz', () => {
       .mockReturnValueOnce(0.5); // picks 'h_1' -> exits loop
 
     const shuffledKanaIds = ['h_0', 'h_1'];
-    const questions = [];
+    const questions: KanaCharacter[] = [];
     populateQuiz({
       answerId: 'h_0',
       shuffledKanaIds,
@@ -40,7 +41,7 @@ describe('populateQuiz', () => {
 
   it('should fail', () => {
     const shuffledKanaIds = ['h_0'];
-    const questions = [];
+    const questions: KanaCharacter[] = [];
     populateQuiz({
       answerId: 'h_0',
       shuffledKanaIds,

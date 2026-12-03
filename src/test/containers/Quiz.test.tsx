@@ -6,12 +6,12 @@ import { Quiz } from '../../containers/Quiz';
 import * as contextModule from '../../data/context';
 
 const mockQuestion = {
-  answer: { id: 'a', kana: 'あ', reading: 'a', type: 'h' as const },
+  answer: { id: 'a', kana: 'あ', reading: 'a', type: 'h' as const, row: 0, column: 0 },
   questions: [
-    { id: 'a', kana: 'あ', reading: 'a', type: 'h' as const },
-    { id: 'i', kana: 'い', reading: 'i', type: 'h' as const },
-    { id: 'u', kana: 'う', reading: 'u', type: 'h' as const },
-    { id: 'e', kana: 'え', reading: 'e', type: 'h' as const },
+    { id: 'a', kana: 'あ', reading: 'a', type: 'h' as const, row: 0, column: 0 },
+    { id: 'i', kana: 'い', reading: 'i', type: 'h' as const, row: 0, column: 1 },
+    { id: 'u', kana: 'う', reading: 'u', type: 'h' as const, row: 0, column: 2 },
+    { id: 'e', kana: 'え', reading: 'e', type: 'h' as const, row: 0, column: 3 },
   ],
 };
 
