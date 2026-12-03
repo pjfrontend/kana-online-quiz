@@ -12,4 +12,6 @@ export const useSetKana = () => {
       setKana(kana as KanaType);
     }
   }, [kana, currentKana, setKana]);
+
+  return currentKana;
 };

@@ -1,142 +1,78 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { vi } from 'vitest';
-import {
-  Quiz,
-  chooseAnswerFactory,
-  getButtonLabel,
-  resetQuestionFactory,
-} from '../../containers/Quiz';
-import { KanaProvider } from '../../data/context';
-import { AnswerType, KanaCharacter, QuizQuestion } from '../../data/types';
+import { MemoryRouter } from 'react-router-dom';
+import { describe, expect, it, vi } from 'vitest';
+import { Quiz } from '../../containers/Quiz';
+import * as contextModule from '../../data/context';
 
-vi.mock('react-router-dom', async () => {
-  const actual = await vi.importActual<typeof import('react-router-dom')>('react-router-dom');
-  return {
-    ...actual,
-    useNavigate: () => vi.fn(),
-  };
-});
+const mockQuestion = {
+  answer: { id: 'a', kana: 'あ', reading: 'a', type: 'h' as const },
+  questions: [
+    { id: 'a', kana: 'あ', reading: 'a', type: 'h' as const },
+    { id: 'i', kana: 'い', reading: 'i', type: 'h' as const },
+    { id: 'u', kana: 'う', reading: 'u', type: 'h' as const },
+    { id: 'e', kana: 'え', reading: 'e', type: 'h' as const },
+  ],
+};
+
+function renderQuiz(incrementCorrectQuestion = vi.fn(), incrementQuizQuestion = vi.fn()) {
+  vi.spyOn(contextModule, 'useKanaContext').mockReturnValue({
+    kana: 'h',
+    setKana: vi.fn(),
+    kanaLabel: 'Hiragana',
+    quizQuestion: mockQuestion,
+    shuffledKanaIds: ['a', 'i'],
+    quizIndex: 0,
+    correctAnswersCount: 0,
+    isLastQuizIndex: false,
+    incrementQuizQuestion,
+    incrementCorrectQuestion,
+    resetQuiz: vi.fn(),
+  });
+
+  return render(
+    <MemoryRouter>
+      <Quiz />
+    </MemoryRouter>
+  );
+}
 
 describe('Quiz', () => {
-  it('renders and handles selecting an answer and advancing', () => {
-    render(
-      <KanaProvider>
-        <Quiz />
-      </KanaProvider>
-    );
+  it('handles a wrong answer and advances to the next question', () => {
+    const incrementCorrectQuestion = vi.fn();
+    const incrementQuizQuestion = vi.fn();
+    renderQuiz(incrementCorrectQuestion, incrementQuizQuestion);
 
-    const nextButton = screen.getByRole('button', { name: /please choose an option/i });
-    expect(nextButton).toBeDisabled();
+    expect(screen.getByRole('button', { name: /please choose an option/i })).toBeDisabled();
 
-    const optionButtons = screen.getAllByTestId('quiz-btn');
-    fireEvent.click(optionButtons[0]);
+    const buttons = screen.getAllByTestId('quiz-btn');
+    const wrongBtn = buttons.find((btn) => btn.textContent?.includes('i'))!;
+    fireEvent.click(wrongBtn);
 
-    const enabledNextButton = screen.getByRole('button', { name: /next question/i });
-    expect(enabledNextButton).toBeEnabled();
-    fireEvent.click(enabledNextButton);
-  });
-});
-
-describe('getButtonLabel', () => {
-  it('should return the correct type for unanswered', () => {
-    const label = getButtonLabel({ answerType: 'unanswered', quizQuestion: undefined });
-    expect(label).toBe('Please choose an option');
-  });
-
-  it('should return the correct type for correct', () => {
-    const label = getButtonLabel({ answerType: 'correct', quizQuestion: undefined });
-    expect(label).toBe('Correct! Next question');
-  });
-
-  it('should return the correct type for wrong (Line 22)', () => {
-    const label = getButtonLabel({
-      answerType: 'wrong',
-      quizQuestion: { answer: { reading: 'foo' } as KanaCharacter } as QuizQuestion,
+    expect(incrementCorrectQuestion).not.toHaveBeenCalled();
+    const nextBtn = screen.getByRole('button', {
+      name: /the correct answer is : a\.\.\. next question/i,
     });
-    expect(label).toBe('The correct answer is : foo... Next question');
-  });
-});
+    expect(nextBtn).toBeEnabled();
 
-describe('chooseAnswerFactory', () => {
-  const quizQuestion = {
-    answer: { id: 'k_0', row: 0, kana: 'ア', reading: 'a', type: 'k', column: 0 },
-    questions: [
-      { id: 'k_0', row: 0, kana: 'ア', reading: 'a', type: 'k', column: 0 },
-      { id: 'h_0', row: 0, kana: 'あ', reading: 'a', type: 'h', column: 0 },
-    ],
-  } as QuizQuestion;
-
-  it('should choose the right answer and increment correct count', () => {
-    let chosenId: string | null = null;
-    let answerType: AnswerType = 'unanswered';
-    let correctQuestion = 0;
-
-    const chooseAnswer = chooseAnswerFactory({
-      setChosenId: (x) => {
-        chosenId = typeof x === 'function' ? x(chosenId) : x;
-      },
-      quizQuestion,
-      setAnswerType: (x) => {
-        answerType = typeof x === 'function' ? x(answerType) : x;
-      },
-      incrementCorrectQuestion: () => {
-        correctQuestion += 1;
-      },
-    });
-
-    chooseAnswer(quizQuestion.questions[0]);
-    expect(chosenId).toBe('k_0');
-    expect(answerType).toBe('correct');
-    expect(correctQuestion).toBe(1);
+    fireEvent.click(nextBtn);
+    expect(incrementQuizQuestion).toHaveBeenCalledTimes(1);
   });
 
-  it('should choose the wrong answer without incrementing correct count (Line 45)', () => {
-    let chosenId: string | null = null;
-    let answerType: AnswerType = 'unanswered';
-    let correctQuestion = 0;
+  it('handles a correct answer and increments the score', () => {
+    const incrementCorrectQuestion = vi.fn();
+    const incrementQuizQuestion = vi.fn();
+    renderQuiz(incrementCorrectQuestion, incrementQuizQuestion);
 
-    const chooseAnswer = chooseAnswerFactory({
-      setChosenId: (x) => {
-        chosenId = typeof x === 'function' ? x(chosenId) : x;
-      },
-      quizQuestion,
-      setAnswerType: (x) => {
-        answerType = typeof x === 'function' ? x(answerType) : x;
-      },
-      incrementCorrectQuestion: () => {
-        correctQuestion += 1;
-      },
-    });
+    const buttons = screen.getAllByTestId('quiz-btn');
+    const rightBtn = buttons.find((btn) => btn.textContent?.includes('a'))!;
+    fireEvent.click(rightBtn);
 
-    chooseAnswer(quizQuestion.questions[1]);
-    expect(chosenId).toBe('h_0');
-    expect(answerType).toBe('wrong');
-    expect(correctQuestion).toBe(0);
-  });
-});
+    expect(incrementCorrectQuestion).toHaveBeenCalledTimes(1);
+    const nextBtn = screen.getByRole('button', { name: /correct! next question/i });
+    expect(nextBtn).toBeEnabled();
 
-describe('resetQuestionFactory', () => {
-  it('should prep the next question', () => {
-    let chosenId: string | null = 'foo';
-    let quizQuestion = 0;
-    let answerType: AnswerType = 'wrong';
-
-    const resetQuestion = resetQuestionFactory({
-      setChosenId: (x) => {
-        chosenId = typeof x === 'function' ? x(chosenId) : x;
-      },
-      incrementQuizQuestion: () => {
-        quizQuestion += 1;
-      },
-      setAnswerType: (x) => {
-        answerType = typeof x === 'function' ? x(answerType) : x;
-      },
-    });
-
-    resetQuestion();
-    expect(chosenId).toBe(null);
-    expect(quizQuestion).toBe(1);
-    expect(answerType).toBe('unanswered');
+    fireEvent.click(nextBtn);
+    expect(incrementQuizQuestion).toHaveBeenCalledTimes(1);
   });
 });

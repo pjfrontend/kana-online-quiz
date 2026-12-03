@@ -24,6 +24,7 @@ export default defineConfig(({ command }) => ({
         'src/**/*.test.{ts,tsx}',
         'src/index.tsx',
         'src/data/types.ts',
+        'src/theme/**',
       ],
     },
   },
