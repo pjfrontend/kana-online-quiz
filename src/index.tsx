@@ -14,7 +14,12 @@ const root = createRoot(container!);
 root.render(
   <ThemeProvider theme={kanaTheme}><CssBaseline /><AppShell>
     <KanaProvider>
-      <HashRouter basename="/">
+      <HashRouter basename="/"
+        future={{
+          v7_startTransition: true,
+          v7_relativeSplatPath: true,
+        }}
+      >
         <Routes>
           <Route path="quiz/:kana" element={<Quiz />} />
           <Route path="review/:kana" element={<Review />} />
