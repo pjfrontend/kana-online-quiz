@@ -12,7 +12,19 @@ export default defineConfig(({ command }) => ({
   test: {
     globals: true,
     environment: 'jsdom',
+    setupFiles: './src/setupTests.ts',
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     pool: 'vmThreads',
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'json', 'html'],
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: [
+        'src/setupTests.ts',
+        'src/**/*.test.{ts,tsx}',
+        'src/index.tsx',
+        'src/data/types.ts',
+      ],
+    },
   },
 }));
