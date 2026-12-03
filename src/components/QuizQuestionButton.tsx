@@ -1,7 +1,7 @@
 // src/components/QuizQuestionButton.tsx
 import React from 'react';
-import { Box, Typography } from '@mui/material';
-import { AnswerType, KanaCharacter } from '../data/types';
+import {Box, Typography} from '@mui/material';
+import {AnswerType, KanaCharacter} from '../data/types';
 
 export interface QuizQuestionButtonProps {
   question: KanaCharacter;
@@ -33,7 +33,8 @@ export const QuizQuestionButton: React.FC<QuizQuestionButtonProps> = ({
         backgroundColor: 'background.paper',
         color: 'text.primary',
         cursor: isAnswered ? 'default' : 'pointer',
-        transition: 'transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease',
+        transition:
+          'transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease',
         '&:hover:not(:disabled)': {
           transform: 'translateY(-2px)',
           borderColor: 'primary.main',
@@ -47,7 +48,7 @@ export const QuizQuestionButton: React.FC<QuizQuestionButtonProps> = ({
         },
       }}
     >
-      <Typography variant="h6" sx={{ fontWeight: 700 }}>
+      <Typography variant="h6" sx={{fontWeight: 700}}>
         {question.reading}
       </Typography>
     </Box>

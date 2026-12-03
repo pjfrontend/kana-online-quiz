@@ -1,11 +1,11 @@
-import { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
-import { useKanaContext } from '../data/context';
-import { KanaType } from '../data/types';
+import {useEffect} from 'react';
+import {useParams} from 'react-router-dom';
+import {useKanaContext} from '../data/context';
+import {KanaType} from '../data/types';
 
 export const useSetKana = () => {
-  const { kana } = useParams<{ kana?: string }>();
-  const { kana: currentKana, setKana } = useKanaContext();
+  const {kana} = useParams<{kana?: string}>();
+  const {kana: currentKana, setKana} = useKanaContext();
 
   useEffect(() => {
     if ((kana === 'h' || kana === 'k') && kana !== currentKana) {

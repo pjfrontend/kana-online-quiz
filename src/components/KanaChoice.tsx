@@ -1,8 +1,15 @@
 // src/components/KanaChoice.tsx
-import { Box, FormControl, FormLabel, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import {
+  Box,
+  FormControl,
+  FormLabel,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+} from '@mui/material';
 import React from 'react';
-import { useKanaContext } from '../data/context';
-import { KanaType } from '../data/types';
+import {useKanaContext} from '../data/context';
+import {KanaType} from '../data/types';
 
 export const setKanaActionFactory = (
   setKana: React.Dispatch<React.SetStateAction<KanaType>>
@@ -21,8 +28,8 @@ export const setKanaActionFactory = (
 };
 
 export const KanaChoice: React.FC = () => {
-  const { kana, setKana } = useKanaContext();
-  const { setKatakana, setHiragana } = setKanaActionFactory(setKana);
+  const {kana, setKana} = useKanaContext();
+  const {setKatakana, setHiragana} = setKanaActionFactory(setKana);
 
   const handleChange = (_: React.MouseEvent<HTMLElement>, value: KanaType | null) => {
     if (value === 'h') setHiragana();
@@ -30,7 +37,7 @@ export const KanaChoice: React.FC = () => {
   };
 
   return (
-    <FormControl fullWidth sx={{ my: 2 }}>
+    <FormControl fullWidth sx={{my: 2}}>
       <FormLabel
         sx={{
           fontSize: '0.75rem',
@@ -73,18 +80,24 @@ export const KanaChoice: React.FC = () => {
         }}
       >
         <ToggleButton value="h" aria-label="Hiragana">
-          <Typography variant="h6" sx={{ fontFamily: '"Noto Sans JP", sans-serif', fontWeight: 700 }}>
+          <Typography
+            variant="h6"
+            sx={{fontFamily: '"Noto Sans JP", sans-serif', fontWeight: 700}}
+          >
             あいうえお
           </Typography>
-          <Typography variant="caption" sx={{ opacity: 0.85 }}>
+          <Typography variant="caption" sx={{opacity: 0.85}}>
             Hiragana
           </Typography>
         </ToggleButton>
         <ToggleButton value="k" aria-label="Katakana">
-          <Typography variant="h6" sx={{ fontFamily: '"Noto Sans JP", sans-serif', fontWeight: 700 }}>
+          <Typography
+            variant="h6"
+            sx={{fontFamily: '"Noto Sans JP", sans-serif', fontWeight: 700}}
+          >
             アイウエオ
           </Typography>
-          <Typography variant="caption" sx={{ opacity: 0.85 }}>
+          <Typography variant="caption" sx={{opacity: 0.85}}>
             Katakana
           </Typography>
         </ToggleButton>

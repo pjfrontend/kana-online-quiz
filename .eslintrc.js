@@ -4,13 +4,10 @@ module.exports = {
   env: {
     es6: true,
     browser: true, // Allows for the use of predefined global variables for browsers (document, window, etc.)
-    jest: true, // Allows for the use of predefined global variables for Jest (describe, test, etc.)
     node: true, // Allows for the use of predefined global variables for Node.js (module, process, etc.)
   },
   extends: [
     'airbnb', // Use the rules from eslint-config-airbnb, commonly used in the industry
-    'react-app', // Use the recommended rules from eslint-config-react-app (bundled with Create React App)
-    'react-app/jest', // Use rules from jest
     'eslint:recommended', // Use the recommended rules from eslint
     'plugin:@typescript-eslint/recommended', // Use recommended typescript rules
     'plugin:react/recommended', // Use the recommended rules from eslint-plugin-react
@@ -47,7 +44,26 @@ module.exports = {
       // This is poor design as tests files should not be in src
       // Read https://github.com/airbnb/javascript/pull/1999
       // eslint error originally from airbnb
-      files: ['src/setupTests.js', 'mocks.jsx'],
+      files: [
+        'src/setupTests.ts',
+        'src/setupTests.tsx',
+        'src/setupTests.js',
+        'mocks.jsx',
+        '**/*.test.{ts,tsx,js,jsx}',
+        '**/test/**'
+      ],
+      env: {
+        jest: true,
+      },
+      globals: {
+        describe: 'readonly',
+        it: 'readonly',
+        test: 'readonly',
+        expect: 'readonly',
+        beforeEach: 'readonly',
+        afterEach: 'readonly',
+        vi: 'readonly',
+      },
       rules: {
         'import/no-extraneous-dependencies': [
           'error',
@@ -70,13 +86,13 @@ module.exports = {
     '@typescript-eslint/no-use-before-define': 'off', // allows components to be in any order, as throughout the project the parent components are often before child components
 
     'prettier/prettier': 2,
-    'no-param-reassign': [2, {props: false}],
+    'no-param-reassign': [2, { props: false }],
     'no-return-assign': [2, 'except-parens'],
     'no-shadow': 0, // https://github.com/typescript-eslint/typescript-eslint/issues/2466#issuecomment-685119395
     '@typescript-eslint/no-shadow': 2,
     camelcase: 0,
     'react/require-default-props': 0,
-    'react/prop-types': [2, {skipUndeclared: true}],
+    'react/prop-types': [2, { skipUndeclared: true }],
     'react/jsx-fragments': [0, 'element'], // We prefer the shorthand
     'import/prefer-default-export': 0, // We prefer to use both where it makes sense
     indent: 0, // Rely on Prettier
@@ -87,7 +103,7 @@ module.exports = {
     'consistent-return': 1,
     'react/state-in-constructor': 0,
     'react/jsx-props-no-spreading': 0,
-    'react/jsx-filename-extension': [1, {extensions: ['.js', '.jsx', '.tsx']}],
+    'react/jsx-filename-extension': [1, { extensions: ['.js', '.jsx', '.tsx'] }],
     '@typescript-eslint/no-explicit-any': 0,
     // '@typescript-eslint/no-unused-vars': 1,
     '@typescript-eslint/ban-types': 1,

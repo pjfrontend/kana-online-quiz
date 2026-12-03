@@ -1,7 +1,7 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
-import { KanaChart } from '../../components/KanaChart';
+import {render, screen} from '@testing-library/react';
+import {describe, expect, it, vi} from 'vitest';
+import {KanaChart} from '../../components/KanaChart';
 import * as useKanaChartModule from '../../hooks/useKanaChart';
 
 describe('KanaChart', () => {
@@ -12,10 +12,10 @@ describe('KanaChart', () => {
       columnMax: 2,
       getKanaByColumnRow: (row: number, col: number) => {
         if (row === 0 && col === 0) {
-          return { id: '1', kana: 'あ', reading: 'a', type: 'h' };
+          return {id: '1', kana: 'あ', reading: 'a', type: 'h'};
         }
         if (row === 0 && col === 1) {
-          return { id: '2', kana: 'い', reading: 'i', type: 'h' };
+          return {id: '2', kana: 'い', reading: 'i', type: 'h'};
         }
         return undefined;
       },

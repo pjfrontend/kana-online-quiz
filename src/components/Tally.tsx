@@ -1,10 +1,10 @@
 // src/components/Tally.tsx
-import { Box, Chip, Stack } from '@mui/material';
+import {Box, Chip, Stack} from '@mui/material';
 import React from 'react';
-import { useKanaContext } from '../data/context';
+import {useKanaContext} from '../data/context';
 
 export const Tally: React.FC = () => {
-  const { correctAnswersCount, shuffledKanaIds, quizIndex } = useKanaContext();
+  const {correctAnswersCount, shuffledKanaIds, quizIndex} = useKanaContext();
 
   return (
     <Box
@@ -25,7 +25,7 @@ export const Tally: React.FC = () => {
         <Chip
           label={`Question ${quizIndex + 1} of ${shuffledKanaIds.length}`}
           size="small"
-          sx={{ fontWeight: 700, bgcolor: 'background.paper' }}
+          sx={{fontWeight: 700, bgcolor: 'background.paper'}}
         />
         <Chip
           label={`Correct: ${correctAnswersCount}`}

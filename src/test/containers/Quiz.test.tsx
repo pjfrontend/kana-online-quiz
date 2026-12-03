@@ -1,17 +1,17 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
-import { Quiz } from '../../containers/Quiz';
+import {fireEvent, render, screen} from '@testing-library/react';
+import {MemoryRouter} from 'react-router-dom';
+import {describe, expect, it, vi} from 'vitest';
+import {Quiz} from '../../containers/Quiz';
 import * as contextModule from '../../data/context';
 
 const mockQuestion = {
-  answer: { id: 'a', kana: 'あ', reading: 'a', type: 'h' as const, row: 0, column: 0 },
+  answer: {id: 'a', kana: 'あ', reading: 'a', type: 'h' as const, row: 0, column: 0},
   questions: [
-    { id: 'a', kana: 'あ', reading: 'a', type: 'h' as const, row: 0, column: 0 },
-    { id: 'i', kana: 'い', reading: 'i', type: 'h' as const, row: 0, column: 1 },
-    { id: 'u', kana: 'う', reading: 'u', type: 'h' as const, row: 0, column: 2 },
-    { id: 'e', kana: 'え', reading: 'e', type: 'h' as const, row: 0, column: 3 },
+    {id: 'a', kana: 'あ', reading: 'a', type: 'h' as const, row: 0, column: 0},
+    {id: 'i', kana: 'い', reading: 'i', type: 'h' as const, row: 0, column: 1},
+    {id: 'u', kana: 'う', reading: 'u', type: 'h' as const, row: 0, column: 2},
+    {id: 'e', kana: 'え', reading: 'e', type: 'h' as const, row: 0, column: 3},
   ],
 };
 
@@ -43,7 +43,7 @@ describe('Quiz', () => {
     const incrementQuizQuestion = vi.fn();
     renderQuiz(incrementCorrectQuestion, incrementQuizQuestion);
 
-    expect(screen.getByRole('button', { name: /please choose an option/i })).toBeDisabled();
+    expect(screen.getByRole('button', {name: /please choose an option/i})).toBeDisabled();
 
     const buttons = screen.getAllByTestId('quiz-btn');
     const wrongBtn = buttons.find((btn) => btn.textContent?.includes('i'))!;
@@ -69,7 +69,7 @@ describe('Quiz', () => {
     fireEvent.click(rightBtn);
 
     expect(incrementCorrectQuestion).toHaveBeenCalledTimes(1);
-    const nextBtn = screen.getByRole('button', { name: /correct! next question/i });
+    const nextBtn = screen.getByRole('button', {name: /correct! next question/i});
     expect(nextBtn).toBeEnabled();
 
     fireEvent.click(nextBtn);

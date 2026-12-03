@@ -1,12 +1,12 @@
 // src/components/Quiz.tsx
-import { Box, Button, Stack, Typography } from '@mui/material';
-import React, { useMemo, useState } from 'react';
-import { BackButton } from '../components/BackButton';
-import { Tally } from '../components/Tally';
-import { useKanaContext } from '../data/context';
-import { AnswerType, KanaCharacter, QuizQuestion } from '../data/types';
-import { useSetKana } from '../hooks/useSetKana';
-import { QuizQuestionButton } from '../components/QuizQuestionButton';
+import {Box, Button, Stack, Typography} from '@mui/material';
+import React, {useMemo, useState} from 'react';
+import {BackButton} from '../components/BackButton';
+import {Tally} from '../components/Tally';
+import {useKanaContext} from '../data/context';
+import {AnswerType, KanaCharacter, QuizQuestion} from '../data/types';
+import {useSetKana} from '../hooks/useSetKana';
+import {QuizQuestionButton} from '../components/QuizQuestionButton';
 
 export const getButtonLabel = ({
   answerType,
@@ -24,6 +24,16 @@ export const getButtonLabel = ({
   }
 
   return `The correct answer is : ${quizQuestion?.answer.reading}... Next question`;
+};
+
+const getFeedbackColor = (answerType: AnswerType): 'success' | 'error' | 'primary' => {
+  if (answerType === 'correct') {
+    return 'success';
+  }
+  if (answerType === 'wrong') {
+    return 'error';
+  }
+  return 'primary';
 };
 
 export const chooseAnswerFactory = ({
@@ -75,7 +85,7 @@ export const Quiz: React.FC = () => {
   const [chosenId, setChosenId] = useState<string | null>(null);
   const [answerType, setAnswerType] = useState<AnswerType>('unanswered');
   const buttonLabel = useMemo(
-    () => getButtonLabel({ answerType, quizQuestion }),
+    () => getButtonLabel({answerType, quizQuestion}),
     [answerType, quizQuestion?.answer.reading]
   );
   const chooseAnswer = chooseAnswerFactory({
@@ -91,16 +101,19 @@ export const Quiz: React.FC = () => {
   });
   useSetKana();
 
-  const feedbackColor =
-    answerType === 'correct'
-      ? 'success'
-      : answerType === 'wrong'
-        ? 'error'
-        : 'primary';
+  const feedbackColor = getFeedbackColor(answerType);
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}>
+    <Box sx={{display: 'flex', flexDirection: 'column', gap: 3}}>
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: 2,
+        }}
+      >
         <Typography variant="h3" component="h1">
           {kanaLabel} Quiz
         </Typography>
@@ -112,7 +125,7 @@ export const Quiz: React.FC = () => {
       {/* Flashcard Stage */}
       <Box
         sx={{
-          py: { xs: 4, sm: 6 },
+          py: {xs: 4, sm: 6},
           px: 3,
           borderRadius: 4,
           textAlign: 'center',
@@ -123,14 +136,14 @@ export const Quiz: React.FC = () => {
       >
         <Typography
           variant="overline"
-          sx={{ color: 'text.secondary', fontWeight: 700, letterSpacing: '0.12em' }}
+          sx={{color: 'text.secondary', fontWeight: 700, letterSpacing: '0.12em'}}
         >
           Identify this character
         </Typography>
         <Typography
           variant="h1"
           sx={{
-            fontSize: { xs: '4.5rem', sm: '6.5rem' },
+            fontSize: {xs: '4.5rem', sm: '6.5rem'},
             lineHeight: 1.15,
             mt: 1,
             color: 'text.primary',
@@ -159,14 +172,18 @@ export const Quiz: React.FC = () => {
         ))}
       </Box>
 
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} justifyContent="space-between">
+      <Stack
+        direction={{xs: 'column', sm: 'row'}}
+        spacing={1.5}
+        justifyContent="space-between"
+      >
         <Button
           variant="contained"
           color={feedbackColor}
           size="large"
           disabled={answerType === 'unanswered' || isLastQuizIndex}
           onClick={resetQuestion}
-          sx={{ flex: 1, py: 1.5 }}
+          sx={{flex: 1, py: 1.5}}
         >
           {buttonLabel}
         </Button>

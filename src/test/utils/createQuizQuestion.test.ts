@@ -1,6 +1,6 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { populateQuiz } from '../../utils/createQuizQuestion';
-import { KanaCharacter } from '../../data/types';
+import {afterEach, describe, expect, it, vi} from 'vitest';
+import {populateQuiz} from '../../utils/createQuizQuestion';
+import {KanaCharacter} from '../../data/types';
 
 describe('populateQuiz', () => {
   afterEach(() => {
@@ -17,7 +17,7 @@ describe('populateQuiz', () => {
       questions,
     });
     expect(questions).toStrictEqual([
-      { column: 1, id: 'h_1', kana: 'い', reading: 'i', row: 0, type: 'h' },
+      {column: 1, id: 'h_1', kana: 'い', reading: 'i', row: 0, type: 'h'},
     ]);
   });
 
@@ -35,7 +35,7 @@ describe('populateQuiz', () => {
       questions,
     });
     expect(questions).toStrictEqual([
-      { column: 1, id: 'h_1', kana: 'い', reading: 'i', row: 0, type: 'h' },
+      {column: 1, id: 'h_1', kana: 'い', reading: 'i', row: 0, type: 'h'},
     ]);
   });
 

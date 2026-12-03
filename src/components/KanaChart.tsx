@@ -1,10 +1,10 @@
 // src/components/KanaChart.tsx
 import React from 'react';
-import { Box, Typography } from '@mui/material';
-import { useKanaChart } from '../hooks/useKanaChart';
+import {Box, Typography} from '@mui/material';
+import {useKanaChart} from '../hooks/useKanaChart';
 
 export const KanaChart: React.FC = () => {
-  const { columnMax, rowMax, getKanaByColumnRow } = useKanaChart();
+  const {columnMax, rowMax, getKanaByColumnRow} = useKanaChart();
 
   return (
     <Box
@@ -41,7 +41,8 @@ export const KanaChart: React.FC = () => {
                   border: hasKana
                     ? '1px solid rgba(24, 24, 27, 0.09)'
                     : '1px dashed rgba(24, 24, 27, 0.05)',
-                  transition: 'transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease',
+                  transition:
+                    'transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease',
                   ...(hasKana && {
                     '&:hover': {
                       transform: 'translateY(-2px)',

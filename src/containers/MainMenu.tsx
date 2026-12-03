@@ -1,10 +1,10 @@
 // src/components/MainMenu.tsx
-import { Typography, Button, Box, Stack, Chip } from '@mui/material';
+import {Typography, Button, Box, Stack, Chip} from '@mui/material';
 import React from 'react';
-import { NavigateFunction, useNavigate } from 'react-router-dom';
-import { KanaChoice } from '../components/KanaChoice';
-import { useKanaContext } from '../data/context';
-import { KanaType } from '../data/types';
+import {NavigateFunction, useNavigate} from 'react-router-dom';
+import {KanaChoice} from '../components/KanaChoice';
+import {useKanaContext} from '../data/context';
+import {KanaType} from '../data/types';
 
 export const navigateFactory = ({
   navigate,
@@ -20,9 +20,9 @@ export const navigateFactory = ({
 
 export const MainMenu: React.FC = () => {
   const navigate = useNavigate();
-  const { kana, kanaLabel } = useKanaContext();
-  const toQuiz = navigateFactory({ where: 'quiz', navigate, kana });
-  const toReview = navigateFactory({ where: 'review', navigate, kana });
+  const {kana, kanaLabel} = useKanaContext();
+  const toQuiz = navigateFactory({where: 'quiz', navigate, kana});
+  const toReview = navigateFactory({where: 'review', navigate, kana});
 
   return (
     <Box
@@ -50,14 +50,14 @@ export const MainMenu: React.FC = () => {
         <Typography variant="h3" component="h1">
           {kanaLabel} Quiz
         </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
+        <Typography variant="body2" color="text.secondary" sx={{mt: 0.75}}>
           Sharpen your recognition speed or browse the full character chart.
         </Typography>
       </Box>
 
       <KanaChoice />
 
-      <Stack spacing={1.5} sx={{ mt: 1 }}>
+      <Stack spacing={1.5} sx={{mt: 1}}>
         <Button
           variant="contained"
           size="large"
